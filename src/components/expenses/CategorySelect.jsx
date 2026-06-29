@@ -1,0 +1,116 @@
+import { useState } from 'react';
+import Select from '../ui/Select';
+import AddCategoryForm from './AddCategoryForm';
+import { useCategories } from '../../hooks/useCategories';
+import { useAuth } from '../../hooks/useAuth';
+import { addCustomCategory } from '../../firebase/categoryService';
+
+export default function CategorySelect({
+  mainCategory, subCategory,
+  onMainChange, onSubChange,
+  mainError, subError,
+}) {
+  const { currentUser } = useAuth();
+  const { mainCategories, getSubCategories, refetch } = useCategories();
+  const [showAddMain, setShowAddMain] = useState(false);
+  const [showAddSub, setShowAddSub] = useState(false);
+
+  const subCategories = mainCategory ? getSubCategories(mainCategory) : [];
+
+  const handleAddMain = async (name) => {
+    await addCustomCategory(currentUser.uid, { mainCategory: name, name, type: 'main' });
+    await refetch();
+    onMainChange(name);
+    setShowAddMain(false);
+  };
+
+  const handleAddSub = async (name) => {
+    await addCustomCategory(currentUser.uid, { mainCategory, name, type: 'sub' });
+    await refetch();
+    onSubChange(name);
+    setShowAddSub(false);
+  };
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div>
+        <div className="flex items-end gap-2">
+          <div className="flex-1">
+            <Select
+              label="Category"
+              value={mainCategory}
+              onChange={(e) => { onMainChange(e.target.value); onSubChange(''); }}
+              error={mainError}
+            >
+              <option value="">Select category</option>
+              {mainCategories.map((cat) => (
+                <option key={cat} value={cat}>{cat}</option>
+              ))}
+            </Select>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowAddMain((v) => !v)}
+            className="
+              w-12 h-12 bg-surface-elevated border border-surface-border rounded-xl
+              text-brand-yellow font-bold text-xl flex items-center justify-center
+              hover:bg-surface-card transition-colors shrink-0
+            "
+            aria-label="Add new category"
+          >
+            +
+          </button>
+        </div>
+        {showAddMain && (
+          <AddCategoryForm
+            placeholder="New main category"
+            existingNames={mainCategories}
+            onSave={handleAddMain}
+            onCancel={() => setShowAddMain(false)}
+          />
+        )}
+      </div>
+
+      <div>
+        <div className="flex items-end gap-2">
+          <div className="flex-1">
+            <Select
+              label="Subcategory"
+              value={subCategory}
+              onChange={(e) => onSubChange(e.target.value)}
+              error={subError}
+              disabled={!mainCategory}
+            >
+              <option value="">Select subcategory</option>
+              {subCategories.map((cat) => (
+                <option key={cat} value={cat}>{cat}</option>
+              ))}
+            </Select>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowAddSub((v) => !v)}
+            disabled={!mainCategory}
+            className="
+              w-12 h-12 bg-surface-elevated border border-surface-border rounded-xl
+              text-brand-yellow font-bold text-xl flex items-center justify-center
+              hover:bg-surface-card transition-colors shrink-0
+              disabled:opacity-40 disabled:cursor-not-allowed
+            "
+            aria-label="Add new subcategory"
+          >
+            +
+          </button>
+        </div>
+        {showAddSub && mainCategory && (
+          <AddCategoryForm
+            placeholder={`New subcategory under ${mainCategory}`}
+            existingNames={subCategories}
+            onSave={handleAddSub}
+            onCancel={() => setShowAddSub(false)}
+          />
+        )}
+      </div>
+    </div>
+  );
+}
