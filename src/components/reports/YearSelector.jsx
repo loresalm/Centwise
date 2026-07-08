@@ -7,9 +7,9 @@ export default function YearSelector({ years, selected, onChange }) {
       value={selected}
       onChange={(e) => onChange(Number(e.target.value))}
       className="
-        bg-surface-elevated border border-surface-border text-white
-        rounded-xl px-4 py-2 min-h-[44px] focus:outline-none
-        focus:border-brand-yellow transition-colors
+        rounded bg-bg-secondary border border-bg-tertiary text-text-primary
+        px-4 py-2 min-h-[44px] focus:outline-none
+        focus:border-accent-yellow transition-colors
       "
     >
       {displayYears.map((year) => (

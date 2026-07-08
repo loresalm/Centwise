@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { getAllExpenses } from '../../firebase/expenseService';
+import PageHeader from '../ui/PageHeader';
 import ExpenseList from './ExpenseList';
 
 export default function HistoryPage() {
@@ -19,28 +20,18 @@ export default function HistoryPage() {
   useEffect(() => { fetchExpenses(); }, [fetchExpenses]);
 
   return (
-    <div className="min-h-screen bg-surface-bg flex flex-col p-6">
-      <h1 className="text-2xl font-bold text-white mb-6">Expense History</h1>
+    <div className="min-h-screen bg-bg-primary flex flex-col">
+      <PageHeader titleIcon="/icons/EH_icon_128.svg" titleAlt="Expense History" onBack={() => navigate('/')} />
 
-      <div className="flex-1">
+      <div className="flex-1 pt-24 p-4">
         {loading ? (
           <div className="flex items-center justify-center py-20">
-            <p className="text-gray-500">Loading…</p>
+            <p className="text-text-secondary">Loading…</p>
           </div>
         ) : (
           <ExpenseList expenses={expenses} onRefresh={fetchExpenses} />
         )}
       </div>
-
-      <button
-        onClick={() => navigate('/')}
-        className="
-          mt-6 w-full bg-black text-white py-4 rounded-2xl font-semibold
-          min-h-[48px] border border-surface-border hover:bg-gray-900 transition-colors
-        "
-      >
-        Go Back
-      </button>
     </div>
   );
 }

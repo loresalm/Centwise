@@ -3,20 +3,53 @@ export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   darkMode: 'class',
   theme: {
+    borderRadius: {
+      none: '0px',
+      DEFAULT: '6px',
+      sm: '4px',
+      md: '6px',
+      lg: '8px',
+      xl: '10px',
+      '2xl': '12px',
+      '3xl': '12px',
+      full: '9999px',
+    },
+    fontFamily: {
+      sans: ['-apple-system', 'BlinkMacSystemFont', 'Helvetica Neue', 'Segoe UI', 'Arial', 'sans-serif'],
+    },
+    fontSize: {
+      xs: ['11px', '1rem'],
+      sm: ['12px', '1.25rem'],
+      base: ['14px', '1.5rem'],
+      lg: ['16px', '1.75rem'],
+      xl: ['18px', '1.75rem'],
+      '2xl': ['24px', '1.75rem'],
+      '3xl': ['24px', '1.75rem'],
+    },
+    boxShadow: {
+      none: 'none',
+    },
     extend: {
       colors: {
-        brand: {
-          yellow: '#FCD34D',
-          purple: '#DA70D6',
-          green: '#10B981',
-          red: '#EF4444',
+        bg: {
+          primary: '#0f0f0f',
+          secondary: '#1a1a1a',
+          tertiary: '#2a2a2a',
         },
-        surface: {
-          bg: '#0F0F0F',
-          card: '#1A1A1A',
-          elevated: '#252525',
-          border: '#333333',
-          input: '#1E1E1E',
+        text: {
+          primary: '#f0f0f0',
+          secondary: '#9a9a9a',
+        },
+        accent: {
+          yellow: '#ffd700',
+        },
+        success: {
+          DEFAULT: '#22c55e',
+          dark: '#16a34a',
+        },
+        danger: {
+          DEFAULT: '#ef4444',
+          dark: '#dc2626',
         },
       },
       minHeight: {

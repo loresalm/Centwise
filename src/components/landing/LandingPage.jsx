@@ -1,9 +1,11 @@
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
+import Icon from '../ui/Icon';
+import IconButton from '../ui/IconButton';
 
 export default function LandingPage() {
   const navigate = useNavigate();
-  const { currentUser, logout } = useAuth();
+  const { logout } = useAuth();
 
   const handleLogout = async () => {
     await logout();
@@ -11,59 +13,47 @@ export default function LandingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-surface-bg flex flex-col p-6">
-      <header className="flex justify-between items-center mb-12">
-        <h1 className="text-2xl font-bold text-brand-yellow">Centwise</h1>
-        <button
+    <div className="min-h-screen bg-bg-primary flex flex-col">
+      <header className="flex justify-between items-center px-4 py-3 border-b border-bg-tertiary shrink-0">
+        <div className="flex items-center gap-2">
+          <Icon src="/icons/logo2_icon_128.svg" size={64} color="#ffd700" alt="Centwise logo" />
+          <Icon src="/icons/CTT_icon_128.svg" size={128} color="#ffd700" alt="Centwise" />
+        </div>
+        <IconButton
           onClick={handleLogout}
-          className="text-gray-500 hover:text-white text-sm transition-colors px-3 py-2"
-        >
-          Logout
-        </button>
+          src="/icons/logout_icon_64.svg"
+          color="#f0f0f0"
+          boxSize={76}
+          alt="Logout"
+        />
       </header>
 
-      {currentUser && (
-        <p className="text-gray-600 text-sm mb-8">
-          Hello, {currentUser.displayName?.split(' ')[0] ?? 'there'}
-        </p>
-      )}
-
-      <main className="flex-1 flex flex-col gap-4 max-w-sm w-full mx-auto">
-        <NavButton
-          onClick={() => navigate('/add')}
-          color="bg-brand-yellow text-gray-900 hover:brightness-110"
-          icon="+"
-          label="Add Expense"
-        />
-        <NavButton
-          onClick={() => navigate('/report')}
-          color="bg-brand-purple text-white hover:brightness-110"
-          icon="📄"
-          label="View Report"
-        />
-        <NavButton
-          onClick={() => navigate('/history')}
-          color="bg-brand-yellow text-gray-900 hover:brightness-110"
-          icon="📋"
-          label="Expense History"
-        />
-      </main>
+      <div className="p-4 flex-1 flex flex-col">
+        <main className="flex flex-col items-center gap-3 w-full mt-8">
+          <NavButton onClick={() => navigate('/add')} icon="/icons/addexpense_icon_128.svg" alt="Add Expense" />
+          <NavButton onClick={() => navigate('/report')} icon="/icons/report_icon_128.svg" alt="View Report" />
+          <NavButton onClick={() => navigate('/history')} icon="/icons/expense_history_icon_128.svg" alt="Expense History" />
+        </main>
+      </div>
     </div>
   );
 }
 
-function NavButton({ onClick, color, icon, label }) {
+function NavButton({ onClick, icon, alt }) {
   return (
     <button
       onClick={onClick}
-      className={`
-        w-full ${color} font-bold rounded-2xl
-        min-h-[80px] text-xl flex items-center justify-center gap-3
-        transition-all duration-150 select-none
-      `}
+      aria-label={alt}
+      style={{ width: 160, height: 160 }}
+      className="
+        rounded shrink-0
+        bg-bg-secondary border-2 border-bg-tertiary
+        flex items-center justify-center
+        transition-colors duration-150 select-none
+        hover:border-accent-yellow active:bg-bg-tertiary
+      "
     >
-      <span className="text-2xl" aria-hidden="true">{icon}</span>
-      {label}
+      <Icon src={icon} color="#f0f0f0" alt={alt} />
     </button>
   );
 }

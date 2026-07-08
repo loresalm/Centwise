@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Input from '../ui/Input';
-import Button from '../ui/Button';
+import Icon from '../ui/Icon';
 import CategorySelect from './CategorySelect';
 import CurrencySelect from './CurrencySelect';
 import { useExchangeRate } from '../../hooks/useExchangeRate';
@@ -112,7 +112,7 @@ export default function ExpenseForm({
   const isForeignCurrency = values.currency !== 'CHF';
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-3">
       <Input
         label="Title"
         value={values.title}
@@ -157,14 +157,14 @@ export default function ExpenseForm({
 
       {/* Manual CHF fallback — shown when exchange rate API is unreachable */}
       {showManualCHF && isForeignCurrency && (
-        <div className="bg-surface-elevated border border-brand-yellow/40 rounded-xl p-4 flex flex-col gap-3">
+        <div className="bg-bg-secondary border border-accent-yellow p-4 flex flex-col gap-3">
           <div className="flex items-start gap-2">
-            <span className="text-brand-yellow text-lg leading-none mt-0.5">⚠</span>
-            <p className="text-brand-yellow text-sm font-medium">
+            <span className="text-accent-yellow text-lg leading-none mt-0.5">⚠</span>
+            <p className="text-accent-yellow text-sm font-medium">
               Exchange rate unavailable for {values.currency} on this date.
             </p>
           </div>
-          <p className="text-gray-400 text-sm">
+          <p className="text-text-secondary text-sm">
             Please enter the equivalent amount in CHF manually.
           </p>
           <Input
@@ -185,24 +185,42 @@ export default function ExpenseForm({
       )}
 
       {conversionFailed && !showManualCHF && (
-        <p className="text-brand-yellow text-sm bg-surface-elevated rounded-lg px-3 py-2">
+        <p className="text-accent-yellow text-sm bg-bg-secondary px-3 py-2">
           ⚠ Exchange rate API unreachable. Click Confirm to enter CHF amount manually.
         </p>
       )}
 
-      <div className="flex gap-3 mt-2">
-        <Button
+      <div className="flex flex-row gap-3 mt-2 justify-center">
+        <button
           type="submit"
-          variant="success"
-          className="flex-1"
           disabled={submitting || converting}
+          aria-label={submitLabel}
+          className="
+            w-20 h-20 rounded bg-success flex items-center justify-center
+            hover:bg-success-dark transition-colors
+            disabled:opacity-50 disabled:cursor-not-allowed
+          "
         >
-          {converting ? 'Fetching rate…' : submitting ? 'Saving…' : submitLabel}
-        </Button>
+          {submitting || converting ? (
+            <span className="text-bg-primary font-medium text-sm">
+              {converting ? 'Fetching rate…' : 'Saving…'}
+            </span>
+          ) : (
+            <Icon src="/icons/confirm_icon_64.svg" color="#0f0f0f" alt={submitLabel} />
+          )}
+        </button>
         {onCancel && (
-          <Button type="button" variant="cancel" onClick={onCancel} className="flex-1">
-            Cancel
-          </Button>
+          <button
+            type="button"
+            onClick={onCancel}
+            aria-label="Cancel"
+            className="
+              w-20 h-20 rounded bg-bg-secondary border-2 border-bg-tertiary
+              flex items-center justify-center hover:border-text-secondary transition-colors
+            "
+          >
+            <Icon src="/icons/cancel1_icon_64.svg" color="#f0f0f0" alt="Cancel" />
+          </button>
         )}
       </div>
     </form>

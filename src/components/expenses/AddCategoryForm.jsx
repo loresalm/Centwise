@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Icon from '../ui/Icon';
 
 export default function AddCategoryForm({ onSave, onCancel, existingNames = [], placeholder }) {
   const [name, setName] = useState('');
@@ -16,7 +17,7 @@ export default function AddCategoryForm({ onSave, onCancel, existingNames = [], 
   };
 
   return (
-    <div className="mt-2 p-3 bg-surface-elevated rounded-xl border border-surface-border">
+    <div className="mt-2 p-3 rounded bg-bg-secondary border border-bg-tertiary flex flex-col gap-2">
       <input
         type="text"
         value={name}
@@ -26,25 +27,27 @@ export default function AddCategoryForm({ onSave, onCancel, existingNames = [], 
         maxLength={30}
         autoFocus
         className="
-          w-full bg-surface-input border border-surface-border rounded-lg
-          px-3 py-2 text-white text-sm focus:outline-none focus:border-brand-yellow
+          w-full rounded bg-bg-primary border border-bg-tertiary
+          px-3 py-2 text-text-primary text-sm focus:outline-none focus:border-accent-yellow
         "
       />
-      {error && <p className="text-brand-red text-xs mt-1">{error}</p>}
-      <div className="flex gap-2 mt-2">
+      {error && <p className="text-danger text-xs">{error}</p>}
+      <div className="flex flex-col gap-2">
         <button
           type="button"
           onClick={handleSave}
-          className="bg-brand-green text-white px-4 py-2 rounded-lg text-sm font-medium hover:brightness-110"
+          aria-label="Save"
+          className="rounded bg-success h-10 flex items-center justify-center hover:bg-success-dark"
         >
-          Save
+          <Icon src="/icons/confirm_icon_64.svg" size={20} color="#0f0f0f" alt="Save" />
         </button>
         <button
           type="button"
           onClick={onCancel}
-          className="bg-black text-white px-4 py-2 rounded-lg text-sm font-medium border border-surface-border hover:bg-gray-900"
+          aria-label="Cancel"
+          className="rounded bg-bg-secondary h-10 flex items-center justify-center border border-bg-tertiary hover:border-text-secondary"
         >
-          Cancel
+          <Icon src="/icons/cancel1_icon_64.svg" size={20} color="#f0f0f0" alt="Cancel" />
         </button>
       </div>
     </div>

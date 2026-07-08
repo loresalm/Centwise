@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { signInWithGoogle } from '../../firebase/authService';
+import Icon from '../ui/Icon';
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -21,27 +22,26 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-surface-bg flex flex-col items-center justify-center p-6">
-      <div className="mb-12 text-center">
-        <div className="text-5xl mb-3">¢</div>
-        <h1 className="text-4xl font-bold text-brand-yellow tracking-tight">Centwise</h1>
-        <p className="text-gray-500 mt-2">Smart expense tracking</p>
+    <div className="min-h-screen bg-bg-primary flex flex-col items-center justify-center p-4">
+      <div className="mb-12 flex flex-col items-center text-center">
+        <Icon src="/icons/logo2_icon_128.svg" color="#ffd700" alt="Centwise logo" />
+        <Icon src="/icons/CTT_icon_128.svg" size={128} color="#ffd700" alt="Centwise" className="mt-2" />
       </div>
 
       <button
         onClick={handleGoogleSignIn}
         disabled={loading}
         className="
-          w-full max-w-xs bg-white text-gray-900 font-semibold rounded-2xl
-          min-h-[56px] flex items-center justify-center gap-3
-          hover:bg-gray-100 transition-colors disabled:opacity-60
+          w-full max-w-xs rounded bg-text-primary text-bg-primary font-medium text-sm
+          h-14 flex items-center justify-center gap-3
+          hover:brightness-90 transition-colors disabled:opacity-60
         "
       >
         <GoogleIcon />
         {loading ? 'Signing in…' : 'Sign in with Google'}
       </button>
 
-      {error && <p className="text-brand-red text-sm mt-5 text-center">{error}</p>}
+      {error && <p className="text-danger text-sm mt-5 text-center">{error}</p>}
     </div>
   );
 }

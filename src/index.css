@@ -6,6 +6,10 @@
   * {
     -webkit-tap-highlight-color: transparent;
   }
+  html,
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
+  }
   input[type='date']::-webkit-calendar-picker-indicator {
     filter: invert(1);
   }

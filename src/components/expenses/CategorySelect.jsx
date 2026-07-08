@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Select from '../ui/Select';
+import Icon from '../ui/Icon';
 import AddCategoryForm from './AddCategoryForm';
 import { useCategories } from '../../hooks/useCategories';
 import { useAuth } from '../../hooks/useAuth';
@@ -52,13 +53,13 @@ export default function CategorySelect({
             type="button"
             onClick={() => setShowAddMain((v) => !v)}
             className="
-              w-12 h-12 bg-surface-elevated border border-surface-border rounded-xl
-              text-brand-yellow font-bold text-xl flex items-center justify-center
-              hover:bg-surface-card transition-colors shrink-0
+              w-12 h-12 rounded bg-bg-secondary border border-bg-tertiary
+              flex items-center justify-center
+              hover:border-text-secondary transition-colors shrink-0
             "
             aria-label="Add new category"
           >
-            +
+            <Icon src="/icons/plus_icon_128.svg" size={30} color="#ffd700" alt="Add new category" />
           </button>
         </div>
         {showAddMain && (
@@ -92,14 +93,14 @@ export default function CategorySelect({
             onClick={() => setShowAddSub((v) => !v)}
             disabled={!mainCategory}
             className="
-              w-12 h-12 bg-surface-elevated border border-surface-border rounded-xl
-              text-brand-yellow font-bold text-xl flex items-center justify-center
-              hover:bg-surface-card transition-colors shrink-0
+              w-12 h-12 rounded bg-bg-secondary border border-bg-tertiary
+              flex items-center justify-center
+              hover:border-text-secondary transition-colors shrink-0
               disabled:opacity-40 disabled:cursor-not-allowed
             "
             aria-label="Add new subcategory"
           >
-            +
+            <Icon src="/icons/plus_icon_128.svg" size={35} color="#ffd700" alt="Add new subcategory" />
           </button>
         </div>
         {showAddSub && mainCategory && (

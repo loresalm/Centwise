@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { deleteExpense } from '../../firebase/expenseService';
 import { formatDate } from '../../utils/formatDate';
+import IconButton from '../ui/IconButton';
+import Icon from '../ui/Icon';
 
 export default function ExpenseCard({ expense, onRefresh }) {
   const navigate = useNavigate();
@@ -24,67 +26,65 @@ export default function ExpenseCard({ expense, onRefresh }) {
   };
 
   return (
-    <div className="bg-surface-card rounded-2xl p-4 border border-surface-border">
+    <div className="bg-bg-secondary p-3.5 border border-bg-tertiary rounded">
       <div className="flex justify-between items-start gap-3">
         <div className="flex-1 min-w-0">
-          <p className="text-white font-semibold truncate">{expense.title}</p>
-          <p className="text-brand-yellow font-medium text-sm mt-0.5">
+          <p className="text-text-primary font-bold truncate">{expense.title}</p>
+          <p className="text-accent-yellow font-medium text-sm mt-0.5">
             {expense.amount} {expense.currency ?? 'CHF'}
             {!isCHF && expense.amountInCHF != null && (
-              <span className="text-gray-500 font-normal ml-1">
+              <span className="text-text-secondary font-normal ml-1">
                 ({expense.amountInCHF.toFixed(2)} CHF)
               </span>
             )}
           </p>
-          <p className="text-gray-500 text-xs mt-1">{formatDate(date)}</p>
-          <p className="text-gray-600 text-xs">
+          <p className="text-text-secondary text-xs mt-1">{formatDate(date)}</p>
+          <p className="text-text-secondary text-xs">
             {expense.mainCategory} › {expense.subCategory}
           </p>
         </div>
 
         <div className="flex gap-2 shrink-0">
-          <button
+          <IconButton
             onClick={() => navigate('/edit', { state: { expense } })}
-            className="
-              w-10 h-10 bg-surface-elevated border border-surface-border rounded-xl
-              text-brand-yellow flex items-center justify-center
-              hover:bg-surface-card transition-colors text-sm
-            "
-            aria-label="Edit expense"
-          >
-            ✏️
-          </button>
-          <button
+            src="/icons/edit1_icon_64.svg"
+            color="#ffd700"
+            alt="Edit expense"
+          />
+          <IconButton
             onClick={() => setShowConfirm(true)}
-            className="
-              w-10 h-10 bg-brand-red rounded-xl text-white flex items-center justify-center
-              hover:brightness-110 transition-colors font-bold text-lg
-            "
-            aria-label="Delete expense"
-          >
-            −
-          </button>
+            src="/icons/cancel1_icon_64.svg"
+            color="#ef4444"
+            variant="danger"
+            alt="Delete expense"
+          />
         </div>
       </div>
 
       {showConfirm && (
-        <div className="mt-3 pt-3 border-t border-surface-border">
-          <p className="text-gray-300 text-sm mb-3">
+        <div className="mt-3 pt-3 border-t border-bg-tertiary">
+          <p className="text-text-primary text-sm mb-3">
             Delete this expense? This cannot be undone.
           </p>
-          <div className="flex gap-2">
+          <div className="flex gap-2 justify-center">
             <button
               onClick={handleDelete}
               disabled={deleting}
-              className="bg-brand-green text-white px-5 py-2 rounded-xl text-sm font-semibold hover:brightness-110 disabled:opacity-50"
+              aria-label="Confirm delete"
+              className="rounded bg-success h-12 w-12 flex items-center justify-center hover:bg-success-dark disabled:opacity-50"
             >
-              {deleting ? 'Deleting…' : 'Confirm'}
+              {deleting ? (
+                <span className="text-bg-primary text-sm font-medium">Deleting…</span>
+              ) : (
+                <Icon src="/icons/confirm_icon_64.svg" size={55} color="#0f0f0f" alt="Confirm delete" />
+              )}
             </button>
             <button
               onClick={() => setShowConfirm(false)}
-              className="bg-black text-white px-5 py-2 rounded-xl text-sm font-semibold border border-surface-border hover:bg-gray-900"
+              aria-label="Cancel"
+              className="rounded bg-bg-secondary h-12 w-12 flex items-center justify-center border border-bg-tertiary hover:border-text-secondary"
             >
-              Cancel
+              <Icon src="/icons/cancel1_icon_64.svg" size={50} color="#f0f0f0" alt="Cancel" />
             </button>
           </div>
         </div>

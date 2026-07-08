@@ -1,9 +1,9 @@
 export const CATEGORY_COLORS = {
-  Vacations: '#FCD34D',
-  Admin: '#6B7280',
-  'Sport & Hobbies': '#DA70D6',
-  'Daily Life': '#F97316',
-  Misc: '#4B5563',
+  Vacations: '#ffd700',
+  Admin: '#3a3a3a',
+  'Sport & Hobbies': '#4a4a4a',
+  'Daily Life': '#5a5a5a',
+  Misc: '#6a6a6a',
 };
 
-export const DEFAULT_CUSTOM_COLOR = '#818CF8';
+export const DEFAULT_CUSTOM_COLOR = '#7a7a7a';

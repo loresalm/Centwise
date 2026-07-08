@@ -1,17 +1,17 @@
 export default function Input({ label, error, className = '', ...props }) {
   return (
     <div className="flex flex-col gap-1">
-      {label && <label className="text-sm font-medium text-gray-300">{label}</label>}
+      {label && <label className="text-sm font-medium text-text-primary">{label}</label>}
       <input
         className={`
-          bg-surface-input border rounded-xl px-4 py-3 text-white min-h-[48px]
-          placeholder-gray-600 focus:outline-none transition-colors
-          ${error ? 'border-brand-red' : 'border-surface-border focus:border-brand-yellow'}
+          bg-bg-secondary border rounded px-3.5 py-3 text-text-primary min-h-[48px]
+          placeholder-text-secondary focus:outline-none transition-colors
+          ${error ? 'border-danger' : 'border-bg-tertiary focus:border-accent-yellow'}
           ${className}
         `}
         {...props}
       />
-      {error && <span className="text-brand-red text-xs">{error}</span>}
+      {error && <span className="text-danger text-xs">{error}</span>}
     </div>
   );
 }
