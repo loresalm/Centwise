@@ -1,47 +1,8 @@
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid,
-  Legend, ResponsiveContainer, LabelList,
+  Legend, ResponsiveContainer,
 } from 'recharts';
-import { CATEGORY_COLORS, DEFAULT_CUSTOM_COLOR } from '../../constants/colors';
-import { getContrastTextColor } from '../../utils/contrastColor';
-
-// Custom label rendered inside each bar segment.
-// Shows CHF value + % when tall enough, % only when tight, nothing when too small.
-function SegmentLabel({ x, y, width, height, value, index, data, categories, fillColor }) {
-  if (!value || height < 16) return null;
-
-  const total = categories.reduce((sum, cat) => sum + (data[index]?.[cat] ?? 0), 0);
-  const pct = total > 0 ? Math.round((value / total) * 100) : 0;
-  const cx = x + width / 2;
-  const cy = y + height / 2;
-  const valStr = value >= 1000
-    ? `${(value / 1000).toFixed(1)}k`
-    : Math.round(value).toString();
-
-  const textProps = {
-    textAnchor: 'middle',
-    fill: getContrastTextColor(fillColor),
-  };
-
-  if (height < 38) {
-    return (
-      <text x={cx} y={cy + 4} fontSize={8} fontWeight="700" {...textProps}>
-        {pct}%
-      </text>
-    );
-  }
-
-  return (
-    <g>
-      <text x={cx} y={cy - 2} fontSize={8} fontWeight="700" {...textProps}>
-        {valStr} CHF
-      </text>
-      <text x={cx} y={cy + 10} fontSize={8} fontWeight="600" {...textProps}>
-        {pct}%
-      </text>
-    </g>
-  );
-}
+import { CATEGORY_COLORS, DEFAULT_CUSTOM_COLOR, colors, componentColors } from '../../constants/colors';
 
 export default function StackedBarChart({ data, onSegmentClick }) {
   const categories = [
@@ -51,12 +12,12 @@ export default function StackedBarChart({ data, onSegmentClick }) {
   ];
 
   // Bar onClick receives (rowData, index, event) — rowData is the data entry for that bar.
-  const handleBarClick = (category) => (rowData) => {
+  // All segments of a stacked bar share the same rowData, so any segment click selects the whole month.
+  const handleBarClick = (rowData) => {
     if (!rowData) return;
     onSegmentClick?.({
       month: rowData.month,
       monthIdx: rowData.monthIdx ?? null,
-      category,
     });
   };
 
@@ -69,15 +30,15 @@ export default function StackedBarChart({ data, onSegmentClick }) {
   return (
     <ResponsiveContainer width="100%" height={300}>
       <BarChart data={data} margin={{ top: 8, right: 8, left: 16, bottom: 0 }} maxBarSize={100}>
-        <CartesianGrid strokeDasharray="0" stroke="#2a2a2a" vertical={false} />
+        <CartesianGrid strokeDasharray="0" stroke={colors.bg.tertiary} vertical={false} />
         <XAxis
           dataKey="month"
-          tick={{ fill: '#9a9a9a', fontSize: 11 }}
+          tick={{ fill: componentColors.ER_axis_text, fontSize: 11 }}
           axisLine={false}
           tickLine={false}
         />
         <YAxis
-          tick={{ fill: '#9a9a9a', fontSize: 11 }}
+          tick={{ fill: componentColors.ER_axis_text, fontSize: 11 }}
           axisLine={false}
           tickLine={false}
           tickFormatter={yFormatter}
@@ -85,7 +46,7 @@ export default function StackedBarChart({ data, onSegmentClick }) {
         />
         <Legend
           wrapperStyle={{ fontSize: 12, paddingTop: 12 }}
-          formatter={(value) => <span style={{ color: '#f0f0f0' }}>{value}</span>}
+          formatter={(value) => <span style={{ color: componentColors.ER_first_text }}>{value}</span>}
         />
         {categories.map((cat) => {
           const fillColor = CATEGORY_COLORS[cat] ?? DEFAULT_CUSTOM_COLOR;
@@ -98,15 +59,8 @@ export default function StackedBarChart({ data, onSegmentClick }) {
               radius={0}
               isAnimationActive={false}
               cursor="pointer"
-              onClick={handleBarClick(cat)}
-            >
-              <LabelList
-                dataKey={cat}
-                content={(props) => (
-                  <SegmentLabel {...props} data={data} categories={categories} fillColor={fillColor} />
-                )}
-              />
-            </Bar>
+              onClick={handleBarClick}
+            />
           );
         })}
       </BarChart>

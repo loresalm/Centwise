@@ -1,3 +1,5 @@
+import { colors } from './src/constants/colors.js';
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
@@ -30,28 +32,7 @@ export default {
       none: 'none',
     },
     extend: {
-      colors: {
-        bg: {
-          primary: '#0f0f0f',
-          secondary: '#1a1a1a',
-          tertiary: '#2a2a2a',
-        },
-        text: {
-          primary: '#f0f0f0',
-          secondary: '#9a9a9a',
-        },
-        accent: {
-          yellow: '#ffd700',
-        },
-        success: {
-          DEFAULT: '#22c55e',
-          dark: '#16a34a',
-        },
-        danger: {
-          DEFAULT: '#ef4444',
-          dark: '#dc2626',
-        },
-      },
+      colors,
       minHeight: {
         touch: '48px',
       },

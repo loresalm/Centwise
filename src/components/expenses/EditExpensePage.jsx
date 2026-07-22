@@ -5,6 +5,7 @@ import { updateExpense } from '../../firebase/expenseService';
 import { toLocalDateString } from '../../utils/formatDate';
 import Icon from '../ui/Icon';
 import ExpenseForm from './ExpenseForm';
+import { componentColors } from '../../constants/colors';
 
 // Firestore Timestamps lose their prototype when serialized through React Router state.
 // They become plain objects { seconds, nanoseconds } — handle all three cases here.
@@ -48,8 +49,8 @@ export default function EditExpensePage() {
   return (
     <div className="min-h-screen bg-bg-primary p-4">
       <div className="flex items-center justify-center gap-3 mb-4">
-        <Icon src="/icons/logo2_icon_128.svg" size={120} color="#ffd700" alt="Centwise logo" />
-        <Icon src="/icons/AE_icon_128.svg" size={120} color="#f0f0f0" alt="Edit Expense" />
+        <Icon src="/icons/logo2_icon_128.svg" size={120} color={componentColors.AE_CW_logo} alt="Centwise logo" />
+        <Icon src="/icons/AE_icon_128.svg" size={120} color={componentColors.AE_add_exp_text} alt="Edit Expense" />
       </div>
       <div className="max-w-md mx-auto">
         <ExpenseForm

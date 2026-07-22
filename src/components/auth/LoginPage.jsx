@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { signInWithGoogle } from '../../firebase/authService';
 import Icon from '../ui/Icon';
+import { componentColors } from '../../constants/colors';
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -24,8 +25,8 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen bg-bg-primary flex flex-col items-center justify-center p-4">
       <div className="mb-12 flex flex-col items-center text-center">
-        <Icon src="/icons/logo2_icon_128.svg" color="#ffd700" alt="Centwise logo" />
-        <Icon src="/icons/CTT_icon_128.svg" size={128} color="#ffd700" alt="Centwise" className="mt-2" />
+        <Icon src="/icons/logo2_icon_128.svg" size={202} color={componentColors.login_logo} alt="Centwise logo" />
+        <Icon src="/icons/CTT_icon_128.svg" size={250} color={componentColors.login_CW_text} alt="Centwise" className="mt-2" />
       </div>
 
       <button

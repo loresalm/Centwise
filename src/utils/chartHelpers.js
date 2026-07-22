@@ -50,6 +50,22 @@ export function aggregateByYear(expenses) {
   return [row];
 }
 
+export function getCategoryBreakdownForMonth(expenses, monthIdx) {
+  const filtered = expenses.filter(
+    (e) => monthIdx === null || toDate(e.date).getMonth() === monthIdx
+  );
+
+  const breakdown = {};
+  let total = 0;
+  for (const e of filtered) {
+    const amount = e.amountInCHF ?? e.amount ?? 0;
+    breakdown[e.mainCategory] = (breakdown[e.mainCategory] ?? 0) + amount;
+    total += amount;
+  }
+
+  return { breakdown, total };
+}
+
 export function getSubcategoryBreakdown(expenses, monthIdx, mainCategory) {
   const filtered = expenses.filter((e) => {
     const sameMonth = monthIdx === null || toDate(e.date).getMonth() === monthIdx;

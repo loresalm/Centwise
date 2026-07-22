@@ -1,9 +1,11 @@
+import { colors } from '../../constants/colors';
+
 function sizeFromSrc(src) {
   const match = src.match(/_(\d+)\.svg$/);
   return match ? Number(match[1]) : 24;
 }
 
-export default function Icon({ src, color = '#f0f0f0', size, alt, className = '' }) {
+export default function Icon({ src, color = colors.text.primary, size, alt, className = '' }) {
   const resolvedSize = size ?? sizeFromSrc(src);
   return (
     <span

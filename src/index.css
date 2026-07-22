@@ -13,4 +13,10 @@
   input[type='date']::-webkit-calendar-picker-indicator {
     filter: invert(1);
   }
+  /* Lets components set their own placeholder color via the
+     --placeholder-color inline style, since ::placeholder can't be
+     targeted with React's style prop directly. */
+  input::placeholder {
+    color: var(--placeholder-color, #545574);
+  }
 }

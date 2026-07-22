@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Input from '../ui/Input';
 import Icon from '../ui/Icon';
+import { componentColors } from '../../constants/colors';
 import CategorySelect from './CategorySelect';
 import CurrencySelect from './CurrencySelect';
 import { useExchangeRate } from '../../hooks/useExchangeRate';
@@ -164,7 +165,7 @@ export default function ExpenseForm({
               Exchange rate unavailable for {values.currency} on this date.
             </p>
           </div>
-          <p className="text-text-secondary text-sm">
+          <p className="text-sm" style={{ color: componentColors.AE_second_text }}>
             Please enter the equivalent amount in CHF manually.
           </p>
           <Input
@@ -196,17 +197,17 @@ export default function ExpenseForm({
           disabled={submitting || converting}
           aria-label={submitLabel}
           className="
-            w-20 h-20 rounded bg-success flex items-center justify-center
-            hover:bg-success-dark transition-colors
+            w-20 h-20 flex items-center justify-center
+            transition-opacity hover:opacity-70 active:opacity-50
             disabled:opacity-50 disabled:cursor-not-allowed
           "
         >
           {submitting || converting ? (
-            <span className="text-bg-primary font-medium text-sm">
+            <span className="font-medium text-sm" style={{ color: componentColors.AE_confirm }}>
               {converting ? 'Fetching rate…' : 'Saving…'}
             </span>
           ) : (
-            <Icon src="/icons/confirm_icon_64.svg" color="#0f0f0f" alt={submitLabel} />
+            <Icon src="/icons/confirm_icon_64.svg" color={componentColors.AE_confirm} alt={submitLabel} />
           )}
         </button>
         {onCancel && (
@@ -215,11 +216,11 @@ export default function ExpenseForm({
             onClick={onCancel}
             aria-label="Cancel"
             className="
-              w-20 h-20 rounded bg-bg-secondary border-2 border-bg-tertiary
-              flex items-center justify-center hover:border-text-secondary transition-colors
+              w-20 h-20 flex items-center justify-center
+              transition-opacity hover:opacity-70 active:opacity-50
             "
           >
-            <Icon src="/icons/cancel1_icon_64.svg" color="#f0f0f0" alt="Cancel" />
+            <Icon src="/icons/cancel1_icon_64.svg" color={componentColors.AE_cancel} alt="Cancel" />
           </button>
         )}
       </div>
