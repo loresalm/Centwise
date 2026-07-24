@@ -6,6 +6,7 @@ import { useCategories } from '../../hooks/useCategories';
 import { useAuth } from '../../hooks/useAuth';
 import { addCustomCategory } from '../../firebase/categoryService';
 import { componentColors } from '../../constants/colors';
+import { addExpenseLayout } from '../../constants/layout';
 
 export default function CategorySelect({
   mainCategory, subCategory,
@@ -53,14 +54,20 @@ export default function CategorySelect({
           <button
             type="button"
             onClick={() => setShowAddMain((v) => !v)}
+            style={{ width: addExpenseLayout.plusButton.buttonSize, height: addExpenseLayout.plusButton.buttonSize }}
             className="
-              w-12 h-12 rounded bg-bg-secondary border border-bg-tertiary
+              rounded bg-bg-secondary border border-bg-tertiary
               flex items-center justify-center
               hover:border-text-secondary transition-colors shrink-0
             "
             aria-label="Add new category"
           >
-            <Icon src="/icons/plus_icon_128.svg" size={30} color={componentColors.AE_plus} alt="Add new category" />
+            <Icon
+              src="/icons/plus_icon_128.svg"
+              size={addExpenseLayout.plusButton.iconSize}
+              color={componentColors.AE_plus}
+              alt="Add new category"
+            />
           </button>
         </div>
         {showAddMain && (
@@ -93,15 +100,21 @@ export default function CategorySelect({
             type="button"
             onClick={() => setShowAddSub((v) => !v)}
             disabled={!mainCategory}
+            style={{ width: addExpenseLayout.plusButton.buttonSize, height: addExpenseLayout.plusButton.buttonSize }}
             className="
-              w-12 h-12 rounded bg-bg-secondary border border-bg-tertiary
+              rounded bg-bg-secondary border border-bg-tertiary
               flex items-center justify-center
               hover:border-text-secondary transition-colors shrink-0
               disabled:opacity-40 disabled:cursor-not-allowed
             "
             aria-label="Add new subcategory"
           >
-            <Icon src="/icons/plus_icon_128.svg" size={35} color={componentColors.AE_plus} alt="Add new subcategory" />
+            <Icon
+              src="/icons/plus_icon_128.svg"
+              size={addExpenseLayout.plusButton.iconSize}
+              color={componentColors.AE_plus}
+              alt="Add new subcategory"
+            />
           </button>
         </div>
         {showAddSub && mainCategory && (

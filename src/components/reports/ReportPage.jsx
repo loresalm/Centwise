@@ -5,11 +5,14 @@ import { getAllExpenses } from '../../firebase/expenseService';
 import { aggregateByMonth, aggregateByYear, getUniqueYears, getTotalCHF } from '../../utils/chartHelpers';
 import { formatCHF } from '../../utils/formatCurrency';
 import PageHeader from '../ui/PageHeader';
+import IconButton from '../ui/IconButton';
+import Icon from '../ui/Icon';
 import YearSelector from './YearSelector';
 import StackedBarChart from './StackedBarChart';
 import MonthBreakdown from './MonthBreakdown';
 import SubcategoryBreakdown from './SubcategoryBreakdown';
 import { componentColors } from '../../constants/colors';
+import { headerLayout, reportLayout } from '../../constants/layout';
 
 export default function ReportPage() {
   const navigate = useNavigate();
@@ -60,25 +63,30 @@ export default function ReportPage() {
   return (
     <div className="min-h-screen bg-bg-primary flex flex-col">
       <PageHeader
-        titleIcon="/icons/SR_icon_128.svg"
-        titleAlt="Spending Report"
-        onBack={() => navigate('/')}
-        backColor={componentColors.ER_go_back}
-        titleColor={componentColors.ER_spending_report_text}
-        logoColor={componentColors.ER_CW_logo}
+        left={(
+          <IconButton
+            onClick={() => navigate('/')}
+            src="/icons/back2_icon_64.svg"
+            color={componentColors.ER_go_back}
+            boxSize={headerLayout.sideSize}
+            alt="Go back"
+          />
+        )}
+        center={<Icon src="/icons/SR_icon_128.svg" size={120} color={componentColors.ER_spending_report_text} alt="Spending Report" />}
+        right={<Icon src="/icons/logo2_icon_128.svg" size={64} color={componentColors.ER_CW_logo} alt="Centwise" />}
       />
 
-      <div className="flex-1 pt-24 p-4 flex flex-col">
+      <div className="flex-1 p-4 flex flex-col" style={{ paddingTop: headerLayout.height + 16 }}>
         <div className="flex justify-end mb-4">
           <YearSelector years={years} selected={selectedYear} onChange={handleYearChange} />
         </div>
 
         {/* Total card */}
         <div className="bg-bg-secondary p-4 border border-bg-tertiary rounded mb-4">
-          <p className="text-xs uppercase tracking-wide" style={{ color: componentColors.ER_second_text }}>
+          <p className="uppercase tracking-wide" style={{ color: componentColors.ER_second_text, fontSize: reportLayout.labelFontSize }}>
             Total {selectedYear}
           </p>
-          <p className="text-2xl font-bold mt-1" style={{ color: componentColors.ER_first_text }}>
+          <p className="font-bold mt-1" style={{ color: componentColors.ER_first_text, fontSize: reportLayout.totalFontSize }}>
             {formatCHF(total)}
           </p>
         </div>
@@ -87,11 +95,15 @@ export default function ReportPage() {
         <div className="flex gap-2 mb-4">
           <button
             onClick={() => handleViewMode('monthly')}
-            style={viewMode === 'monthly'
-              ? { backgroundColor: componentColors.ER_MY_bg_select, color: componentColors.ER_MY_text_select }
-              : { color: componentColors.ER_MY_text_notselect }}
+            style={{
+              height: reportLayout.toggleButton.height,
+              fontSize: reportLayout.toggleFontSize,
+              ...(viewMode === 'monthly'
+                ? { backgroundColor: componentColors.ER_MY_bg_select, color: componentColors.ER_MY_text_select }
+                : { color: componentColors.ER_MY_text_notselect }),
+            }}
             className={`
-              flex-1 h-11 rounded text-sm font-medium transition-colors
+              flex-1 rounded font-medium transition-colors
               ${viewMode === 'monthly' ? '' : 'bg-bg-secondary border border-bg-tertiary'}
             `}
           >
@@ -99,11 +111,15 @@ export default function ReportPage() {
           </button>
           <button
             onClick={() => handleViewMode('yearly')}
-            style={viewMode === 'yearly'
-              ? { backgroundColor: componentColors.ER_MY_bg_select, color: componentColors.ER_MY_text_select }
-              : { color: componentColors.ER_MY_text_notselect }}
+            style={{
+              height: reportLayout.toggleButton.height,
+              fontSize: reportLayout.toggleFontSize,
+              ...(viewMode === 'yearly'
+                ? { backgroundColor: componentColors.ER_MY_bg_select, color: componentColors.ER_MY_text_select }
+                : { color: componentColors.ER_MY_text_notselect }),
+            }}
             className={`
-              flex-1 h-11 rounded text-sm font-medium transition-colors
+              flex-1 rounded font-medium transition-colors
               ${viewMode === 'yearly' ? '' : 'bg-bg-secondary border border-bg-tertiary'}
             `}
           >
@@ -113,17 +129,27 @@ export default function ReportPage() {
 
         {loading ? (
           <div className="flex-1 flex items-center justify-center">
-            <p style={{ color: componentColors.ER_second_text }}>Loading…</p>
+            <p style={{ color: componentColors.ER_second_text, fontSize: reportLayout.labelFontSize }}>Loading…</p>
           </div>
         ) : yearExpenses.length === 0 ? (
           <div className="flex-1 flex items-center justify-center">
-            <p style={{ color: componentColors.ER_second_text }}>No expenses recorded for {selectedYear}.</p>
+            <p style={{ color: componentColors.ER_second_text, fontSize: reportLayout.labelFontSize }}>
+              No expenses recorded for {selectedYear}.
+            </p>
           </div>
         ) : (
           <div className="flex flex-col gap-4">
-            <div className="bg-bg-secondary p-4 border border-bg-tertiary rounded">
+            <div
+              className="bg-bg-secondary border"
+              style={{
+                padding: reportLayout.chartBox.padding,
+                borderRadius: reportLayout.chartBox.borderRadius,
+                borderWidth: reportLayout.chartBox.borderWidth,
+                borderColor: componentColors.ER_chart_outline,
+              }}
+            >
               <StackedBarChart data={chartData} onSegmentClick={handleBarSelect} />
-              <p className="text-xs text-center mt-2" style={{ color: componentColors.ER_second_text }}>
+              <p className="text-center mt-2" style={{ color: componentColors.ER_second_text, fontSize: reportLayout.labelFontSize }}>
                 Tap a bar to see the category breakdown
               </p>
             </div>

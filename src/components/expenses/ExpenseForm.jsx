@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Input from '../ui/Input';
 import Icon from '../ui/Icon';
 import { componentColors } from '../../constants/colors';
+import { addExpenseLayout } from '../../constants/layout';
 import CategorySelect from './CategorySelect';
 import CurrencySelect from './CurrencySelect';
 import { useExchangeRate } from '../../hooks/useExchangeRate';
@@ -191,13 +192,17 @@ export default function ExpenseForm({
         </p>
       )}
 
-      <div className="flex flex-row gap-3 mt-2 justify-center">
+      <div
+        className="flex flex-row mt-2"
+        style={{ gap: addExpenseLayout.confirmCancel.gap, justifyContent: addExpenseLayout.confirmCancel.justify }}
+      >
         <button
           type="submit"
           disabled={submitting || converting}
           aria-label={submitLabel}
+          style={{ width: addExpenseLayout.confirmCancel.buttonSize, height: addExpenseLayout.confirmCancel.buttonSize }}
           className="
-            w-20 h-20 flex items-center justify-center
+            flex items-center justify-center
             transition-opacity hover:opacity-70 active:opacity-50
             disabled:opacity-50 disabled:cursor-not-allowed
           "
@@ -207,7 +212,12 @@ export default function ExpenseForm({
               {converting ? 'Fetching rate…' : 'Saving…'}
             </span>
           ) : (
-            <Icon src="/icons/confirm_icon_64.svg" color={componentColors.AE_confirm} alt={submitLabel} />
+            <Icon
+              src="/icons/confirm_icon_64.svg"
+              size={addExpenseLayout.confirmCancel.iconSize}
+              color={componentColors.AE_confirm}
+              alt={submitLabel}
+            />
           )}
         </button>
         {onCancel && (
@@ -215,12 +225,18 @@ export default function ExpenseForm({
             type="button"
             onClick={onCancel}
             aria-label="Cancel"
+            style={{ width: addExpenseLayout.confirmCancel.buttonSize, height: addExpenseLayout.confirmCancel.buttonSize }}
             className="
-              w-20 h-20 flex items-center justify-center
+              flex items-center justify-center
               transition-opacity hover:opacity-70 active:opacity-50
             "
           >
-            <Icon src="/icons/cancel1_icon_64.svg" color={componentColors.AE_cancel} alt="Cancel" />
+            <Icon
+              src="/icons/cancel1_icon_64.svg"
+              size={addExpenseLayout.confirmCancel.iconSize}
+              color={componentColors.AE_cancel}
+              alt="Cancel"
+            />
           </button>
         )}
       </div>

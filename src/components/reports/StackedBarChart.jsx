@@ -3,6 +3,7 @@ import {
   Legend, ResponsiveContainer,
 } from 'recharts';
 import { CATEGORY_COLORS, DEFAULT_CUSTOM_COLOR, colors, componentColors } from '../../constants/colors';
+import { reportLayout } from '../../constants/layout';
 
 export default function StackedBarChart({ data, onSegmentClick }) {
   const categories = [
@@ -33,19 +34,19 @@ export default function StackedBarChart({ data, onSegmentClick }) {
         <CartesianGrid strokeDasharray="0" stroke={colors.bg.tertiary} vertical={false} />
         <XAxis
           dataKey="month"
-          tick={{ fill: componentColors.ER_axis_text, fontSize: 11 }}
+          tick={{ fill: componentColors.ER_axis_text, fontSize: reportLayout.axisFontSize }}
           axisLine={false}
           tickLine={false}
         />
         <YAxis
-          tick={{ fill: componentColors.ER_axis_text, fontSize: 11 }}
+          tick={{ fill: componentColors.ER_axis_text, fontSize: reportLayout.axisFontSize }}
           axisLine={false}
           tickLine={false}
           tickFormatter={yFormatter}
           width={68}
         />
         <Legend
-          wrapperStyle={{ fontSize: 12, paddingTop: 12 }}
+          wrapperStyle={{ fontSize: reportLayout.axisFontSize, paddingTop: 12 }}
           formatter={(value) => <span style={{ color: componentColors.ER_first_text }}>{value}</span>}
         />
         {categories.map((cat) => {

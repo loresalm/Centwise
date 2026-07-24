@@ -3,8 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { getAllExpenses } from '../../firebase/expenseService';
 import PageHeader from '../ui/PageHeader';
+import IconButton from '../ui/IconButton';
+import Icon from '../ui/Icon';
 import ExpenseList from './ExpenseList';
 import { componentColors } from '../../constants/colors';
+import { headerLayout, historyLayout } from '../../constants/layout';
 
 export default function HistoryPage() {
   const navigate = useNavigate();
@@ -23,18 +26,23 @@ export default function HistoryPage() {
   return (
     <div className="min-h-screen bg-bg-primary flex flex-col">
       <PageHeader
-        titleIcon="/icons/EH_icon_128.svg"
-        titleAlt="Expense History"
-        onBack={() => navigate('/')}
-        backColor={componentColors.EH_go_back}
-        titleColor={componentColors.EH_exp_hist_text}
-        logoColor={componentColors.EH_CW_logo}
+        left={(
+          <IconButton
+            onClick={() => navigate('/')}
+            src="/icons/back2_icon_64.svg"
+            color={componentColors.EH_go_back}
+            boxSize={headerLayout.sideSize}
+            alt="Go back"
+          />
+        )}
+        center={<Icon src="/icons/EH_icon_128.svg" size={120} color={componentColors.EH_exp_hist_text} alt="Expense History" />}
+        right={<Icon src="/icons/logo2_icon_128.svg" size={64} color={componentColors.EH_CW_logo} alt="Centwise" />}
       />
 
-      <div className="flex-1 pt-24 p-4">
+      <div className="flex-1 p-4" style={{ paddingTop: headerLayout.height + 16 }}>
         {loading ? (
           <div className="flex items-center justify-center py-20">
-            <p style={{ color: componentColors.EH_third_text }}>Loading…</p>
+            <p style={{ color: componentColors.EH_third_text, fontSize: historyLayout.detailFontSize }}>Loading…</p>
           </div>
         ) : (
           <ExpenseList expenses={expenses} onRefresh={fetchExpenses} />

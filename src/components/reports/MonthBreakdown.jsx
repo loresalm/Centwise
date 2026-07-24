@@ -1,6 +1,7 @@
 import { getCategoryBreakdownForMonth } from '../../utils/chartHelpers';
 import { formatCHF } from '../../utils/formatCurrency';
 import { CATEGORY_COLORS, DEFAULT_CUSTOM_COLOR, componentColors } from '../../constants/colors';
+import { reportLayout } from '../../constants/layout';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -9,9 +10,17 @@ export default function MonthBreakdown({ expenses, monthIdx, onClose, onCategory
   const entries = Object.entries(breakdown).sort(([, a], [, b]) => b - a);
 
   return (
-    <div className="bg-bg-secondary p-4 border border-bg-tertiary rounded">
+    <div
+      className="bg-bg-secondary border"
+      style={{
+        padding: reportLayout.breakdownBox.padding,
+        borderRadius: reportLayout.breakdownBox.borderRadius,
+        borderWidth: reportLayout.breakdownBox.borderWidth,
+        borderColor: componentColors.ER_breakdown_outline,
+      }}
+    >
       <div className="flex justify-between items-center mb-1">
-        <h3 className="font-bold" style={{ color: componentColors.ER_first_text }}>
+        <h3 className="font-bold" style={{ color: componentColors.ER_first_text, fontSize: reportLayout.breakdownTitleFontSize }}>
           {monthIdx !== null ? MONTHS[monthIdx] : 'Full Year'}
         </h3>
         <button
@@ -23,12 +32,12 @@ export default function MonthBreakdown({ expenses, monthIdx, onClose, onCategory
           ✕
         </button>
       </div>
-      <p className="font-semibold text-sm mb-3" style={{ color: componentColors.ER_first_text }}>
+      <p className="font-semibold mb-3" style={{ color: componentColors.ER_first_text, fontSize: reportLayout.breakdownRowFontSize }}>
         Total: {formatCHF(total)}
       </p>
 
       {entries.length === 0 ? (
-        <p className="text-sm" style={{ color: componentColors.ER_second_text }}>No data</p>
+        <p style={{ color: componentColors.ER_second_text, fontSize: reportLayout.labelFontSize }}>No data</p>
       ) : (
         <div className="flex flex-col gap-2">
           {entries.map(([cat, amount]) => {
@@ -42,12 +51,14 @@ export default function MonthBreakdown({ expenses, monthIdx, onClose, onCategory
                 className="text-left rounded hover:bg-bg-tertiary transition-colors px-1 py-1 -mx-1"
               >
                 <div className="flex justify-between items-center">
-                  <span className="text-sm" style={{ color: componentColors.ER_first_text }}>{cat}</span>
+                  <span style={{ color: componentColors.ER_first_text, fontSize: reportLayout.breakdownRowFontSize }}>{cat}</span>
                   <div className="text-right">
-                    <span className="text-sm font-medium" style={{ color: componentColors.ER_first_text }}>
+                    <span className="font-medium" style={{ color: componentColors.ER_first_text, fontSize: reportLayout.breakdownRowFontSize }}>
                       {formatCHF(amount)}
                     </span>
-                    <span className="text-xs ml-2" style={{ color: componentColors.ER_second_text }}>{pct}%</span>
+                    <span className="ml-2" style={{ color: componentColors.ER_second_text, fontSize: reportLayout.breakdownPctFontSize }}>
+                      {pct}%
+                    </span>
                   </div>
                 </div>
                 <div className="mt-1 h-1 rounded bg-bg-tertiary overflow-hidden">

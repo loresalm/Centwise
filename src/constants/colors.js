@@ -61,6 +61,12 @@ export const componentColors = {
   AE_confirm: '#92ff15',      // confirm/save icon
   AE_cancel: '#e10a2e',       // cancel icon
 
+  // Add Expense page — entry box outline
+  // Also used by Edit Expense and the Add Category/Subcategory input,
+  // since they all share the same field styling.
+  AE_entry_outline: '#f0e7e7',          // border of an entry box (default)
+  AE_entry_outline_selected: '#ffd700', // border of an entry box when focused
+
   // Expense Report page — top bar
   ER_go_back: '#f69c13',              // back button icon
   ER_spending_report_text: '#ee11b7', // "Spending Report" title icon (SR_icon)
@@ -77,6 +83,11 @@ export const componentColors = {
 
   // Expense Report page — chart
   ER_axis_text: '#0ee7e3', // X/Y axis tick labels
+
+  // Expense Report page — box outlines
+  ER_year_selector_outline: '#f1eaea', // border around the year selector button
+  ER_chart_outline: '#20c1e5',         // border around the chart panel
+  ER_breakdown_outline: '#f20c0c',     // border around the category/subcategory breakdown boxes
 
   // Expense History page — top bar
   EH_go_back: '#da8d19',       // back button icon

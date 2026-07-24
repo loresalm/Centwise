@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { signInWithGoogle } from '../../firebase/authService';
 import Icon from '../ui/Icon';
 import { componentColors } from '../../constants/colors';
+import { loginLayout } from '../../constants/layout';
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -23,26 +24,32 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-bg-primary flex flex-col items-center justify-center p-4">
-      <div className="mb-12 flex flex-col items-center text-center">
-        <Icon src="/icons/logo2_icon_128.svg" size={202} color={componentColors.login_logo} alt="Centwise logo" />
-        <Icon src="/icons/CTT_icon_128.svg" size={250} color={componentColors.login_CW_text} alt="Centwise" className="mt-2" />
+    <div className="h-screen bg-bg-primary flex flex-col items-center p-4">
+      <div className="flex flex-col items-center justify-center" style={{ flex: loginLayout.logo.flex }}>
+        <Icon src="/icons/logo2_icon_128.svg" size={loginLayout.logo.size} color={componentColors.login_logo} alt="Centwise logo" />
       </div>
 
-      <button
-        onClick={handleGoogleSignIn}
-        disabled={loading}
-        className="
-          w-full max-w-xs rounded bg-text-primary text-bg-primary font-medium text-sm
-          h-14 flex items-center justify-center gap-3
-          hover:brightness-90 transition-colors disabled:opacity-60
-        "
-      >
-        <GoogleIcon />
-        {loading ? 'Signing in…' : 'Sign in with Google'}
-      </button>
+      <div className="flex flex-col items-center justify-center" style={{ flex: loginLayout.text.flex }}>
+        <Icon src="/icons/CTT_icon_128.svg" size={loginLayout.text.size} color={componentColors.login_CW_text} alt="Centwise" />
+      </div>
 
-      {error && <p className="text-danger text-sm mt-5 text-center">{error}</p>}
+      <div className="flex flex-col items-center justify-center" style={{ flex: loginLayout.button.flex }}>
+        <button
+          onClick={handleGoogleSignIn}
+          disabled={loading}
+          style={{ width: loginLayout.button.width, height: loginLayout.button.height }}
+          className="
+            rounded bg-text-primary text-bg-primary font-medium text-sm
+            flex items-center justify-center gap-3
+            hover:brightness-90 transition-colors disabled:opacity-60
+          "
+        >
+          <GoogleIcon />
+          {loading ? 'Signing in…' : 'Sign in with Google'}
+        </button>
+
+        {error && <p className="text-danger text-sm mt-5 text-center">{error}</p>}
+      </div>
     </div>
   );
 }

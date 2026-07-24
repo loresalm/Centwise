@@ -5,7 +5,9 @@ import { updateExpense } from '../../firebase/expenseService';
 import { toLocalDateString } from '../../utils/formatDate';
 import Icon from '../ui/Icon';
 import ExpenseForm from './ExpenseForm';
+import PageHeader from '../ui/PageHeader';
 import { componentColors } from '../../constants/colors';
+import { headerLayout } from '../../constants/layout';
 
 // Firestore Timestamps lose their prototype when serialized through React Router state.
 // They become plain objects { seconds, nanoseconds } — handle all three cases here.
@@ -47,11 +49,12 @@ export default function EditExpensePage() {
   };
 
   return (
-    <div className="min-h-screen bg-bg-primary p-4">
-      <div className="flex items-center justify-center gap-3 mb-4">
-        <Icon src="/icons/logo2_icon_128.svg" size={120} color={componentColors.AE_CW_logo} alt="Centwise logo" />
-        <Icon src="/icons/AE_icon_128.svg" size={120} color={componentColors.AE_add_exp_text} alt="Edit Expense" />
-      </div>
+    <div className="min-h-screen bg-bg-primary p-4" style={{ paddingTop: headerLayout.height + 16 }}>
+      <PageHeader
+        left={<Icon src="/icons/logo2_icon_128.svg" size={64} color={componentColors.AE_CW_logo} alt="Centwise logo" />}
+        center={<Icon src="/icons/AE_icon_128.svg" size={120} color={componentColors.AE_add_exp_text} alt="Edit Expense" />}
+        right={null}
+      />
       <div className="max-w-md mx-auto">
         <ExpenseForm
           initialValues={initialValues}
