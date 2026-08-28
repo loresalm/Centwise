@@ -1,12 +1,12 @@
 import { getSubcategoryBreakdown } from '../../utils/chartHelpers';
 import { formatCHF } from '../../utils/formatCurrency';
-import { CATEGORY_COLORS, DEFAULT_CUSTOM_COLOR, componentColors } from '../../constants/colors';
+import { DEFAULT_CUSTOM_COLOR, componentColors } from '../../constants/colors';
 import { reportLayout } from '../../constants/layout';
 
-export default function SubcategoryBreakdown({ expenses, monthIdx, category, onClose }) {
+export default function SubcategoryBreakdown({ expenses, monthIdx, category, onClose, categoryColors = {} }) {
   const { breakdown, total } = getSubcategoryBreakdown(expenses, monthIdx, category);
   const entries = Object.entries(breakdown).sort(([, a], [, b]) => b - a);
-  const catColor = CATEGORY_COLORS[category] ?? DEFAULT_CUSTOM_COLOR;
+  const catColor = categoryColors[category] ?? DEFAULT_CUSTOM_COLOR;
 
   return (
     <div

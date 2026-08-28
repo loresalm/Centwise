@@ -1,11 +1,11 @@
 import { getCategoryBreakdownForMonth } from '../../utils/chartHelpers';
 import { formatCHF } from '../../utils/formatCurrency';
-import { CATEGORY_COLORS, DEFAULT_CUSTOM_COLOR, componentColors } from '../../constants/colors';
+import { DEFAULT_CUSTOM_COLOR, componentColors } from '../../constants/colors';
 import { reportLayout } from '../../constants/layout';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-export default function MonthBreakdown({ expenses, monthIdx, onClose, onCategoryClick }) {
+export default function MonthBreakdown({ expenses, monthIdx, onClose, onCategoryClick, categoryColors = {} }) {
   const { breakdown, total } = getCategoryBreakdownForMonth(expenses, monthIdx);
   const entries = Object.entries(breakdown).sort(([, a], [, b]) => b - a);
 
@@ -42,7 +42,7 @@ export default function MonthBreakdown({ expenses, monthIdx, onClose, onCategory
         <div className="flex flex-col gap-2">
           {entries.map(([cat, amount]) => {
             const pct = total > 0 ? Math.round((amount / total) * 100) : 0;
-            const catColor = CATEGORY_COLORS[cat] ?? DEFAULT_CUSTOM_COLOR;
+            const catColor = categoryColors[cat] ?? DEFAULT_CUSTOM_COLOR;
             return (
               <button
                 key={cat}

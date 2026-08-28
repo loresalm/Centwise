@@ -24,16 +24,13 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="h-screen bg-bg-primary flex flex-col items-center p-4">
-      <div className="flex flex-col items-center justify-center" style={{ flex: loginLayout.logo.flex }}>
+    <div className="h-screen bg-bg-primary flex flex-col items-center justify-center p-4">
+      <div className="flex flex-col items-center" style={{ gap: loginLayout.logoTextGap }}>
         <Icon src="/icons/logo2_icon_128.svg" size={loginLayout.logo.size} color={componentColors.login_logo} alt="Centwise logo" />
-      </div>
-
-      <div className="flex flex-col items-center justify-center" style={{ flex: loginLayout.text.flex }}>
         <Icon src="/icons/CTT_icon_128.svg" size={loginLayout.text.size} color={componentColors.login_CW_text} alt="Centwise" />
       </div>
 
-      <div className="flex flex-col items-center justify-center" style={{ flex: loginLayout.button.flex }}>
+      <div className="flex flex-col items-center" style={{ marginTop: loginLayout.buttonGap }}>
         <button
           onClick={handleGoogleSignIn}
           disabled={loading}

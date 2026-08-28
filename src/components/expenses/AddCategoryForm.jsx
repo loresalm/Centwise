@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import Icon from '../ui/Icon';
-import { componentColors } from '../../constants/colors';
+import { componentColors, CATEGORY_COLOR_PALETTE, DEFAULT_CUSTOM_COLOR } from '../../constants/colors';
 import { addExpenseLayout } from '../../constants/layout';
 
-export default function AddCategoryForm({ onSave, onCancel, existingNames = [], placeholder }) {
+export default function AddCategoryForm({ onSave, onCancel, existingNames = [], placeholder, showColorPicker = false }) {
   const [name, setName] = useState('');
+  const [color, setColor] = useState(CATEGORY_COLOR_PALETTE[0] ?? DEFAULT_CUSTOM_COLOR);
   const [error, setError] = useState('');
 
   const handleSave = () => {
@@ -15,7 +16,7 @@ export default function AddCategoryForm({ onSave, onCancel, existingNames = [], 
       setError('Category already exists');
       return;
     }
-    onSave(trimmed);
+    onSave(trimmed, showColorPicker ? color : undefined);
   };
 
   return (
@@ -43,6 +44,37 @@ export default function AddCategoryForm({ onSave, onCancel, existingNames = [], 
       {error && (
         <p className="text-danger" style={{ fontSize: addExpenseLayout.errorFontSize }}>{error}</p>
       )}
+
+      {showColorPicker && (
+        <div className="flex flex-wrap gap-2">
+          {CATEGORY_COLOR_PALETTE.map((swatch) => (
+            <button
+              key={swatch}
+              type="button"
+              onClick={() => setColor(swatch)}
+              aria-label={`Use color ${swatch}`}
+              aria-pressed={color === swatch}
+              style={{
+                backgroundColor: swatch,
+                width: 28,
+                height: 28,
+                outline: color === swatch ? `2px solid ${componentColors.AE_entry_outline_selected}` : 'none',
+                outlineOffset: 2,
+              }}
+              className="shrink-0"
+            />
+          ))}
+          <input
+            type="color"
+            value={color}
+            onChange={(e) => setColor(e.target.value)}
+            aria-label="Pick a custom color"
+            style={{ width: 28, height: 28, padding: 0, border: 'none', background: 'none' }}
+            className="shrink-0 cursor-pointer"
+          />
+        </div>
+      )}
+
       <div
         className="flex flex-row"
         style={{ gap: addExpenseLayout.addCategoryConfirmCancel.gap, justifyContent: addExpenseLayout.addCategoryConfirmCancel.justify }}

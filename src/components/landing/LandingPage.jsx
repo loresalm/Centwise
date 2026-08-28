@@ -31,16 +31,10 @@ export default function LandingPage() {
         )}
       />
 
-      <main className="flex-1 flex flex-col" style={{ paddingTop: headerLayout.height }}>
-        <div className="flex flex-col items-center justify-center" style={{ flex: mainLayout.addExpense.flex }}>
-          <NavButton onClick={() => navigate('/add')} icon="/icons/addexpense_icon_128.svg" alt="Add Expense" color={componentColors.main_add_exp} size={mainLayout.addExpense.size} />
-        </div>
-        <div className="flex flex-col items-center justify-center" style={{ flex: mainLayout.report.flex }}>
-          <NavButton onClick={() => navigate('/report')} icon="/icons/report_icon_128.svg" alt="View Report" color={componentColors.main_rep_exp} size={mainLayout.report.size} />
-        </div>
-        <div className="flex flex-col items-center justify-center" style={{ flex: mainLayout.history.flex }}>
-          <NavButton onClick={() => navigate('/history')} icon="/icons/expense_history_icon_128.svg" alt="Expense History" color={componentColors.main_hist_exp} size={mainLayout.history.size} />
-        </div>
+      <main className="flex-1 flex flex-col items-center justify-center" style={{ paddingTop: headerLayout.height, gap: mainLayout.gap }}>
+        <NavButton onClick={() => navigate('/add')} icon="/icons/addexpense_icon_128.svg" alt="Add Expense" color={componentColors.main_add_exp} size={mainLayout.addExpense.size} />
+        <NavButton onClick={() => navigate('/report')} icon="/icons/report_icon_128.svg" alt="View Report" color={componentColors.main_rep_exp} size={mainLayout.report.size} />
+        <NavButton onClick={() => navigate('/history')} icon="/icons/expense_history_icon_128.svg" alt="Expense History" color={componentColors.main_hist_exp} size={mainLayout.history.size} />
       </main>
     </div>
   );

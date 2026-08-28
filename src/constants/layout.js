@@ -9,28 +9,28 @@ export const headerLayout = {
   paddingX: 8,    // horizontal padding inside the bar (px)
 };
 
-// Single source of truth for the Login page's layout. The page is one
-// full-height column split into 3 vertical zones — logo, Centwise text,
-// Google sign-in button — stacked top to bottom. Each zone's `flex` value
-// is its share of the available vertical space (e.g. a zone with flex: 2
-// takes twice the height of a zone with flex: 1); `size` controls the
-// rendered element itself within its zone.
+// Single source of truth for the Login page's layout. Logo and Centwise
+// text are grouped tightly together (logoTextGap) and the whole group is
+// vertically centered on the page; the Google sign-in button sits below
+// with a larger gap (buttonGap) separating it from the group.
 export const loginLayout = {
-  logo: { flex: 1, size: 200 },
-  text: { flex: 1, size: 260 },
-  button: { flex: 1, width: 188, height: 56 },
+  logo: { size: 200 },
+  text: { size: 260 },
+  logoTextGap: 8,
+  buttonGap: 48,
+  button: { width: 188, height: 56 },
 };
 
-// Single source of truth for the Main (landing) page's nav buttons. The
-// space below the header is split into 3 vertical zones — Add Expense,
-// Expense Report, Expense History — stacked top to bottom. Each zone's
-// `flex` value is its share of the available vertical space (the header's
-// own height is excluded); `size` is the button's rendered width/height
-// (each button is a square).
+// Single source of truth for the Main (landing) page's nav buttons —
+// Add Expense, Expense Report, Expense History — stacked top to bottom.
+// The three are grouped tightly together (gap) and the whole group is
+// vertically centered in the space below the header; `size` is each
+// button's rendered width/height (each button is a square).
 export const mainLayout = {
-  addExpense: { flex: 1, size: 160 },
-  report: { flex: 1, size: 160 },
-  history: { flex: 1, size: 160 },
+  addExpense: { size: 160 },
+  report: { size: 160 },
+  history: { size: 160 },
+  gap: 16,
 };
 
 // Single source of truth for the Add Expense page's form. Also applies to

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
+import { useCategories } from '../../hooks/useCategories';
 import { getAllExpenses } from '../../firebase/expenseService';
 import { aggregateByMonth, aggregateByYear, getUniqueYears, getTotalCHF } from '../../utils/chartHelpers';
 import { formatCHF } from '../../utils/formatCurrency';
@@ -17,6 +18,7 @@ import { headerLayout, reportLayout } from '../../constants/layout';
 export default function ReportPage() {
   const navigate = useNavigate();
   const { currentUser } = useAuth();
+  const { categoryColors } = useCategories();
   const [allExpenses, setAllExpenses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
@@ -148,10 +150,7 @@ export default function ReportPage() {
                 borderColor: componentColors.ER_chart_outline,
               }}
             >
-              <StackedBarChart data={chartData} onSegmentClick={handleBarSelect} />
-              <p className="text-center mt-2" style={{ color: componentColors.ER_second_text, fontSize: reportLayout.labelFontSize }}>
-                Tap a bar to see the category breakdown
-              </p>
+              <StackedBarChart data={chartData} onSegmentClick={handleBarSelect} categoryColors={categoryColors} />
             </div>
 
             {selected && (
@@ -160,6 +159,7 @@ export default function ReportPage() {
                 monthIdx={selected.monthIdx}
                 onClose={() => setSelected(null)}
                 onCategoryClick={setSelectedCategory}
+                categoryColors={categoryColors}
               />
             )}
 
@@ -169,6 +169,7 @@ export default function ReportPage() {
                 monthIdx={selected.monthIdx}
                 category={selectedCategory}
                 onClose={() => setSelectedCategory(null)}
+                categoryColors={categoryColors}
               />
             )}
           </div>

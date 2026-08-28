@@ -14,14 +14,17 @@ export default function CategorySelect({
   mainError, subError,
 }) {
   const { currentUser } = useAuth();
-  const { mainCategories, getSubCategories, refetch } = useCategories();
+  const {
+    mainCategories, getSubCategories, refetch,
+    isCustomMain, isCustomSub, removeMainCategory, removeSubCategory,
+  } = useCategories();
   const [showAddMain, setShowAddMain] = useState(false);
   const [showAddSub, setShowAddSub] = useState(false);
 
   const subCategories = mainCategory ? getSubCategories(mainCategory) : [];
 
-  const handleAddMain = async (name) => {
-    await addCustomCategory(currentUser.uid, { mainCategory: name, name, type: 'main' });
+  const handleAddMain = async (name, color) => {
+    await addCustomCategory(currentUser.uid, { mainCategory: name, name, type: 'main', color });
     await refetch();
     onMainChange(name);
     setShowAddMain(false);
@@ -32,6 +35,17 @@ export default function CategorySelect({
     await refetch();
     onSubChange(name);
     setShowAddSub(false);
+  };
+
+  const handleRemoveMain = async () => {
+    await removeMainCategory(mainCategory);
+    onMainChange('');
+    onSubChange('');
+  };
+
+  const handleRemoveSub = async () => {
+    await removeSubCategory(mainCategory, subCategory);
+    onSubChange('');
   };
 
   return (
@@ -69,6 +83,26 @@ export default function CategorySelect({
               alt="Add new category"
             />
           </button>
+          {isCustomMain(mainCategory) && (
+            <button
+              type="button"
+              onClick={handleRemoveMain}
+              style={{ width: addExpenseLayout.plusButton.buttonSize, height: addExpenseLayout.plusButton.buttonSize }}
+              className="
+                rounded bg-bg-secondary border border-bg-tertiary
+                flex items-center justify-center
+                hover:border-text-secondary transition-colors shrink-0
+              "
+              aria-label="Remove category"
+            >
+              <Icon
+                src="/icons/cancel1_icon_64.svg"
+                size={addExpenseLayout.plusButton.iconSize}
+                color={componentColors.AE_cancel}
+                alt="Remove category"
+              />
+            </button>
+          )}
         </div>
         {showAddMain && (
           <AddCategoryForm
@@ -76,6 +110,7 @@ export default function CategorySelect({
             existingNames={mainCategories}
             onSave={handleAddMain}
             onCancel={() => setShowAddMain(false)}
+            showColorPicker
           />
         )}
       </div>
@@ -116,6 +151,26 @@ export default function CategorySelect({
               alt="Add new subcategory"
             />
           </button>
+          {isCustomSub(mainCategory, subCategory) && (
+            <button
+              type="button"
+              onClick={handleRemoveSub}
+              style={{ width: addExpenseLayout.plusButton.buttonSize, height: addExpenseLayout.plusButton.buttonSize }}
+              className="
+                rounded bg-bg-secondary border border-bg-tertiary
+                flex items-center justify-center
+                hover:border-text-secondary transition-colors shrink-0
+              "
+              aria-label="Remove subcategory"
+            >
+              <Icon
+                src="/icons/cancel1_icon_64.svg"
+                size={addExpenseLayout.plusButton.iconSize}
+                color={componentColors.AE_cancel}
+                alt="Remove subcategory"
+              />
+            </button>
+          )}
         </div>
         {showAddSub && mainCategory && (
           <AddCategoryForm

@@ -2,10 +2,10 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid,
   Legend, ResponsiveContainer,
 } from 'recharts';
-import { CATEGORY_COLORS, DEFAULT_CUSTOM_COLOR, colors, componentColors } from '../../constants/colors';
+import { DEFAULT_CUSTOM_COLOR, colors, componentColors } from '../../constants/colors';
 import { reportLayout } from '../../constants/layout';
 
-export default function StackedBarChart({ data, onSegmentClick }) {
+export default function StackedBarChart({ data, onSegmentClick, categoryColors = {} }) {
   const categories = [
     ...new Set(
       data.flatMap((d) => Object.keys(d).filter((k) => k !== 'month' && k !== 'monthIdx'))
@@ -50,7 +50,7 @@ export default function StackedBarChart({ data, onSegmentClick }) {
           formatter={(value) => <span style={{ color: componentColors.ER_first_text }}>{value}</span>}
         />
         {categories.map((cat) => {
-          const fillColor = CATEGORY_COLORS[cat] ?? DEFAULT_CUSTOM_COLOR;
+          const fillColor = categoryColors[cat] ?? DEFAULT_CUSTOM_COLOR;
           return (
             <Bar
               key={cat}
